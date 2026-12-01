@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controllers/job_controller.dart';
 import '../models/job_offer.dart';
+import '../repositories/job_repository.dart';
 import '../repositories/sqlite_job_repository.dart';
 import '../screens/job_details_screen.dart';
 import '../services/job_database.dart';
@@ -10,7 +11,9 @@ import '../widgets/job_statistics.dart';
 import 'add_job_screen.dart';
 
 class JobListScreen extends StatefulWidget {
-  const JobListScreen({super.key});
+  const JobListScreen({super.key, this.repository});
+
+  final JobRepository? repository;
 
   @override
   State<JobListScreen> createState() => _JobListScreenState();
@@ -45,7 +48,9 @@ class _JobListScreenState extends State<JobListScreen> {
   @override
   void initState() {
     super.initState();
-    controller = JobController(SqliteJobRepository(JobDatabase()));
+    controller = JobController(
+      widget.repository ?? SqliteJobRepository(JobDatabase()),
+    );
 
     controller.addListener(_onControllerChanged);
 
@@ -88,10 +93,7 @@ class _JobListScreenState extends State<JobListScreen> {
                 await controller.updateJob(newJobOffer);
               } catch (e) {
                 if (!context.mounted) return;
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Error updating job: $e')),
-                );
+                _showError('Error updating job: $e');
               }
             },
             onDismissed: () {},
@@ -124,11 +126,7 @@ class _JobListScreenState extends State<JobListScreen> {
                   await controller.deleteJob(job.id!);
                 } catch (e) {
                   if (!context.mounted) return false;
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error deleting job: $e')),
-                  );
-
+                  _showError('Error deleting job: $e');
                   return false;
                 }
               }
@@ -138,6 +136,13 @@ class _JobListScreenState extends State<JobListScreen> {
         },
       );
     }
+  }
+
+  void _showError(String message) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -205,9 +210,7 @@ class _JobListScreenState extends State<JobListScreen> {
             }
           } catch (e) {
             if (!context.mounted) return;
-
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text('Error adding job: $e')));
+            _showError('Error adding job: $e');
           }
         },
         child: const Icon(Icons.add),
