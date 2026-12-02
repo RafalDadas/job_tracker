@@ -77,4 +77,82 @@ void main() {
     expect(restoredJob.appliedAt, originalJob.appliedAt);
     expect(restoredJob.status, originalJob.status);
   });
+
+  test(
+    'JobOffer.copyWith preserves nullable fields when arguments are omitted',
+    () {
+      final JobOffer originalJob = JobOffer(
+        id: 1,
+        company: 'Google',
+        position: 'Flutter Developer',
+        location: 'Warsaw',
+        salary: 15000.0,
+        appliedAt: DateTime(2026, 10, 30, 10),
+        status: Status.applied,
+      );
+
+      final JobOffer modifiedJob = originalJob.copyWith(
+        company: 'Microsoft',
+        position: 'Senior Flutter Developer',
+      );
+
+      expect(modifiedJob.id, originalJob.id);
+      expect(modifiedJob.company, 'Microsoft');
+      expect(modifiedJob.position, 'Senior Flutter Developer');
+      expect(modifiedJob.location, originalJob.location);
+      expect(modifiedJob.salary, originalJob.salary);
+      expect(modifiedJob.appliedAt, originalJob.appliedAt);
+      expect(modifiedJob.status, originalJob.status);
+    },
+  );
+
+  test('JobOffer.copyWith clears nullable fields when set to null', () {
+    final JobOffer originalJob = JobOffer(
+      id: 1,
+      company: 'Google',
+      position: 'Flutter Developer',
+      location: 'Warsaw',
+      salary: 15000.0,
+      appliedAt: DateTime(2026, 10, 30, 10),
+      status: Status.applied,
+    );
+
+    final JobOffer modifiedJob = originalJob.copyWith(
+      salary: null,
+      appliedAt: null,
+    );
+
+    expect(modifiedJob.id, originalJob.id);
+    expect(modifiedJob.company, originalJob.company);
+    expect(modifiedJob.position, originalJob.position);
+    expect(modifiedJob.location, originalJob.location);
+    expect(modifiedJob.salary, isNull);
+    expect(modifiedJob.appliedAt, isNull);
+    expect(modifiedJob.status, originalJob.status);
+  });
+
+  test('JobOffer.copyWith updates nullable fields when provided', () {
+    final JobOffer originalJob = JobOffer(
+      id: 1,
+      company: 'Google',
+      position: 'Flutter Developer',
+      location: 'Warsaw',
+      salary: 15000.0,
+      appliedAt: DateTime(2026, 11, 15, 12),
+      status: Status.applied,
+    );
+
+    final JobOffer modifiedJob = originalJob.copyWith(
+      salary: 20000.0,
+      appliedAt: DateTime(2026, 11, 30, 10),
+    );
+
+    expect(modifiedJob.id, originalJob.id);
+    expect(modifiedJob.company, originalJob.company);
+    expect(modifiedJob.position, originalJob.position);
+    expect(modifiedJob.location, originalJob.location);
+    expect(modifiedJob.salary, 20000.0);
+    expect(modifiedJob.appliedAt, DateTime(2026, 11, 30, 10));
+    expect(modifiedJob.status, originalJob.status);
+  });
 }

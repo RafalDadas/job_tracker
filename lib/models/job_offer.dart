@@ -13,6 +13,8 @@ class JobOffer {
     required this.status,
   });
 
+  static const Object _notProvided = Object();
+
   final int? id;
   final String company;
   final String position;
@@ -52,8 +54,8 @@ class JobOffer {
     String? company,
     String? position,
     String? location,
-    double? salary,
-    DateTime? appliedAt,
+    Object? salary = _notProvided,
+    Object? appliedAt = _notProvided,
     Status? status,
   }) {
     return JobOffer(
@@ -61,8 +63,8 @@ class JobOffer {
       company: company ?? this.company,
       position: position ?? this.position,
       location: location ?? this.location,
-      salary: salary ?? this.salary,
-      appliedAt: appliedAt ?? this.appliedAt,
+      salary: identical(salary, _notProvided) ? this.salary : salary as double?,
+      appliedAt: identical(appliedAt, _notProvided) ? this.appliedAt : appliedAt as DateTime?,
       status: status ?? this.status,
     );
   }
