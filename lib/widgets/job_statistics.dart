@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/job_offer.dart';
+import '../utils/status_extensions.dart';
 
 class JobStatistics extends StatelessWidget {
   const JobStatistics({super.key, required this.jobs});

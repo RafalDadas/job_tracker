@@ -7,6 +7,7 @@ import '../repositories/sqlite_job_repository.dart';
 import '../screens/job_details_screen.dart';
 import '../services/job_database.dart';
 import '../utils/job_filter.dart';
+import '../utils/status_extensions.dart';
 import '../widgets/job_statistics.dart';
 import 'add_job_screen.dart';
 
