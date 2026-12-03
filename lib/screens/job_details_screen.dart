@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/job_offer.dart';
+import '../utils/status_extensions.dart';
 import 'add_job_screen.dart';
 
 class JobDetailsScreen extends StatefulWidget {

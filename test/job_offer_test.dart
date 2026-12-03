@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:job_tracker/models/job_offer.dart';
+import 'package:job_tracker/utils/status_extensions.dart';
+
 
 void main() {
   test('Status label returns correct text', () {
