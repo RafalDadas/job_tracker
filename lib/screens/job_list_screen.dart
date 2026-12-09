@@ -9,6 +9,7 @@ import '../services/job_database.dart';
 import '../utils/job_filter.dart';
 import '../utils/status_extensions.dart';
 import '../widgets/job_statistics.dart';
+import '../widgets/status_styles.dart';
 import 'add_job_screen.dart';
 
 class JobListScreen extends StatefulWidget {
