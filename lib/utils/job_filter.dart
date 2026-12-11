@@ -28,9 +28,9 @@ List<JobOffer> sortJobs(List<JobOffer> jobs, JobSortOption sortOption) {
   sortedJobs.sort((JobOffer a, JobOffer b) {
     switch (sortOption) {
       case JobSortOption.company:
-        return a.company.compareTo(b.company);
+        return a.company.toLowerCase().compareTo(b.company.toLowerCase());
       case JobSortOption.position:
-        return a.position.compareTo(b.position);
+        return a.position.toLowerCase().compareTo(b.position.toLowerCase());
     }
   });
 

@@ -111,4 +111,66 @@ void main() {
     expect(result.first.position, 'Dart Developer');
     expect(result.last.position, 'Senior Flutter Developer');
   });
+
+  test('sortJobs sorts companies case-insensitively', () {
+    final List<JobOffer> jobs = [
+      JobOffer(
+        company: 'google',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Apple',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Microsoft',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+    ];
+
+    final List<JobOffer> result = sortJobs(jobs, JobSortOption.company);
+
+    expect(result.map((job) => job.company).toList(), [
+      'Apple',
+      'google',
+      'Microsoft',
+    ]);
+  });
+
+  test('sortJobs sorts positions case-insensitively', () {
+    final List<JobOffer> jobs = [
+      JobOffer(
+        company: 'Company A',
+        position: 'flutter Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Company B',
+        position: 'Android Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Company C',
+        position: 'Dart Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+    ];
+
+    final List<JobOffer> result = sortJobs(jobs, JobSortOption.position);
+
+    expect(result.map((JobOffer job) => job.position).toList(), [
+      'Android Developer',
+      'Dart Developer',
+      'flutter Developer',
+    ]);
+  });
 }
