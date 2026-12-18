@@ -173,4 +173,98 @@ void main() {
       'flutter Developer',
     ]);
   });
+
+  test('sortJobs sorts companies in descending order', () {
+    final List<JobOffer> jobs = [
+      JobOffer(
+        company: 'Google',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Apple',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Microsoft',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+    ];
+
+    final List<JobOffer> result = sortJobs(
+      jobs,
+      JobSortOption.company,
+      direction: SortDirection.descending,
+    );
+
+    expect(result.map((JobOffer job) => job.company).toList(), [
+      'Microsoft',
+      'Google',
+      'Apple',
+    ]);
+  });
+
+  test('sortJobs sorts positions in descending order', () {
+    final List<JobOffer> jobs = [
+      JobOffer(
+        company: 'Company A',
+        position: 'Flutter Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Company B',
+        position: 'Android Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Company C',
+        position: 'Dart Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+    ];
+
+    final List<JobOffer> result = sortJobs(
+      jobs,
+      JobSortOption.position,
+      direction: SortDirection.descending,
+    );
+
+    expect(result.map((JobOffer job) => job.position).toList(), [
+      'Flutter Developer',
+      'Dart Developer',
+      'Android Developer',
+    ]);
+  });
+
+  test('sortJobs defaults to ascending order', () {
+    final List<JobOffer> jobs = [
+      JobOffer(
+        company: 'Microsoft',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Apple',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+    ];
+
+    final List<JobOffer> result = sortJobs(jobs, JobSortOption.company);
+
+    expect(result.map((JobOffer job) => job.company).toList(), [
+      'Apple',
+      'Microsoft',
+    ]);
+  });
 }

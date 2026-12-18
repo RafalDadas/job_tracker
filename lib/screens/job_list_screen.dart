@@ -25,6 +25,7 @@ class _JobListScreenState extends State<JobListScreen> {
   late final JobController controller;
 
   JobSortOption jobSortOption = JobSortOption.company;
+  SortDirection sortDirection = SortDirection.ascending;
   List<Status?> statusOptions = [null, ...Status.values];
   String searchQuery = '';
   Status? selectedStatus;
@@ -36,7 +37,7 @@ class _JobListScreenState extends State<JobListScreen> {
       selectedStatus,
     );
 
-    return sortJobs(filtered, jobSortOption);
+    return sortJobs(filtered, jobSortOption, direction: sortDirection);
   }
 
   int countByStatus(Status status) {
@@ -191,6 +192,26 @@ class _JobListScreenState extends State<JobListScreen> {
 
               setState(() {
                 jobSortOption = newValue;
+              });
+            },
+          ),
+          DropdownButton<SortDirection>(
+            value: sortDirection,
+            items: const [
+              DropdownMenuItem(
+                value: SortDirection.ascending,
+                child: Text('Ascending (A-Z)'),
+              ),
+              DropdownMenuItem(
+                value: SortDirection.descending,
+                child: Text('Descending (Z-A)'),
+              ),
+            ],
+            onChanged: (SortDirection? newValue) {
+              if (newValue == null) return;
+
+              setState(() {
+                sortDirection = newValue;
               });
             },
           ),
