@@ -2,6 +2,8 @@ import '../models/job_offer.dart';
 
 enum JobSortOption { company, position }
 
+enum SortDirection { ascending, descending }
+
 List<JobOffer> filterJobs(
   List<JobOffer> jobs,
   String searchQuery,
@@ -22,16 +24,24 @@ List<JobOffer> filterJobs(
   }).toList();
 }
 
-List<JobOffer> sortJobs(List<JobOffer> jobs, JobSortOption sortOption) {
+List<JobOffer> sortJobs(
+  List<JobOffer> jobs,
+  JobSortOption sortOption, {
+  SortDirection direction = SortDirection.ascending,
+}) {
   final List<JobOffer> sortedJobs = [...jobs];
 
   sortedJobs.sort((JobOffer a, JobOffer b) {
-    switch (sortOption) {
-      case JobSortOption.company:
-        return a.company.toLowerCase().compareTo(b.company.toLowerCase());
-      case JobSortOption.position:
-        return a.position.toLowerCase().compareTo(b.position.toLowerCase());
-    }
+    final int comparison = switch (sortOption) {
+      JobSortOption.company => a.company.toLowerCase().compareTo(
+        b.company.toLowerCase(),
+      ),
+      JobSortOption.position => a.position.toLowerCase().compareTo(
+        b.position.toLowerCase(),
+      ),
+    };
+
+    return direction == SortDirection.ascending ? comparison : -comparison;
   });
 
   return sortedJobs;

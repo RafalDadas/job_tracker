@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:job_tracker/utils/job_filter.dart';
 import 'package:job_tracker/models/job_offer.dart';
 import 'package:job_tracker/repositories/job_repository.dart';
 import 'package:job_tracker/screens/job_list_screen.dart';
@@ -126,7 +127,9 @@ void main() {
     expect(find.text('1'), findsNWidgets(2));
   });
 
-  testWidgets('JobListScreen updates statistics after deleting a job', (WidgetTester tester) async {
+  testWidgets('JobListScreen updates statistics after deleting a job', (
+    WidgetTester tester,
+  ) async {
     final FakeJobRepository repository = FakeJobRepository();
 
     repository.jobs.add(
@@ -139,16 +142,13 @@ void main() {
       ),
     );
 
-    await tester.pumpWidget(MaterialApp(
-      home: JobListScreen(repository: repository),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(home: JobListScreen(repository: repository)),
+    );
 
     await tester.pumpAndSettle();
 
-    await tester.drag(
-      find.text('Flutter Developer'),
-      const Offset(-500, 0),
-    );
+    await tester.drag(find.text('Flutter Developer'), const Offset(-500, 0));
 
     await tester.pumpAndSettle();
 
@@ -158,5 +158,61 @@ void main() {
     expect(find.text('Google'), findsNothing);
     expect(find.text('Flutter Developer'), findsNothing);
     expect(find.text('Warsaw'), findsNothing);
+  });
+
+  testWidgets('JobListScreen sorts jobs in descending order', (
+    WidgetTester tester,
+  ) async {
+    final FakeJobRepository repository = FakeJobRepository();
+
+    repository.jobs.addAll([
+      JobOffer(
+        id: 1,
+        company: 'Google',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        company: 'Apple',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+      JobOffer(
+        id: 3,
+        company: 'Microsoft',
+        position: 'Developer',
+        location: 'Warsaw',
+        status: Status.saved,
+      ),
+    ]);
+
+    await tester.pumpWidget(
+      MaterialApp(home: JobListScreen(repository: repository)),
+    );
+
+    await tester.pumpAndSettle();
+
+    final Finder sortDirectionDropdown = find.byType(
+      DropdownButton<SortDirection>,
+    );
+
+    expect(sortDirectionDropdown, findsOneWidget);
+
+    await tester.tap(sortDirectionDropdown);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Descending (Z-A)'));
+    await tester.pumpAndSettle();
+
+    final double microsoftPosition = tester
+        .getTopLeft(find.text('Microsoft'))
+        .dy;
+    final double googlePosition = tester.getTopLeft(find.text('Google')).dy;
+    final double applePosition = tester.getTopLeft(find.text('Apple')).dy;
+
+    expect(microsoftPosition, lessThan(googlePosition));
+    expect(googlePosition, lessThan(applePosition));
   });
 }
